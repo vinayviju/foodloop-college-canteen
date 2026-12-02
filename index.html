@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodLoop | College Canteen Food Waste</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">F</span> FoodLoop</a>
+    <nav><a href="#dashboard">Dashboard</a><a href="#add">Add surplus</a><a href="#listings">Listings</a><a href="#tips">Waste reduction</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">CAMPUS FOOD WASTE REDUCTION</span>
+        <h1>Good food deserves<br><em>another chance.</em></h1>
+        <p>A simple campus platform to record safe surplus food from the college canteen, make it visible, and encourage responsible redistribution.</p>
+        <a class="primary-btn" href="#add">Record surplus food <span>→</span></a>
+      </div>
+      <div class="hero-card">
+        <div class="plate">🥗</div>
+        <div class="hero-card-text"><strong>Waste less. Share more.</strong><span>Small daily actions can make a meaningful difference.</span></div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="section-heading"><div><span class="eyebrow">AT A GLANCE</span><h2>Campus snapshot</h2></div><span class="demo-tag">DEMO DATA</span></div>
+      <div class="stats">
+        <article class="stat"><span class="stat-icon">🍱</span><span class="stat-label">Surplus listings</span><strong id="totalListings">0</strong><small>Recorded in this browser</small></article>
+        <article class="stat"><span class="stat-icon">⚖️</span><span class="stat-label">Quantity listed</span><strong id="totalKg">0 kg</strong><small>Based on entered quantities</small></article>
+        <article class="stat"><span class="stat-icon">♻️</span><span class="stat-label">Marked redistributed</span><strong id="claimedCount">0</strong><small>Demo status tracking</small></article>
+      </div>
+      <p class="note">These figures are calculated from entries you add. This student prototype does not weigh food or verify actual redistribution.</p>
+    </section>
+
+    <section id="add" class="section two-col">
+      <div><span class="eyebrow">CONTRIBUTE</span><h2>Record canteen surplus</h2><p class="muted">Enter food that is safe, properly handled, and suitable for immediate redistribution. Never list food that has been left unrefrigerated beyond safe limits or is otherwise unsafe.</p>
+      <form id="foodForm">
+        <label>Food name<input name="food" required maxlength="60" placeholder="e.g. Vegetable rice"></label>
+        <div class="form-row">
+          <label>Quantity (kg)<input name="quantity" type="number" min="0.1" max="500" step="0.1" required placeholder="e.g. 2.5"></label>
+          <label>Prepared time<input name="prepared" type="time" required></label>
+        </div>
+        <label>Food category<select name="category" required><option value="">Choose category</option><option>Rice / Meals</option><option>Snacks</option><option>Fruits</option><option>Bakery</option><option>Other</option></select></label>
+        <label>Handling / storage note<input name="handling" required maxlength="120" placeholder="e.g. Kept covered; prepared at 11:30 AM"></label>
+        <label>Contact person or canteen counter<input name="contact" required maxlength="60" placeholder="e.g. Canteen counter 1"></label>
+        <button class="primary-btn" type="submit">Add food listing <span>＋</span></button>
+      </form></div>
+      <aside class="safety-card"><span class="safety-icon">🛡️</span><h3>Food safety comes first</h3><ul><li>List only food known to be safe for consumption.</li><li>Record preparation and storage details honestly.</li><li>Follow campus and local food-safety procedures.</li><li>Do not distribute food if safety is uncertain.</li></ul><p>This prototype records information only; it does not certify food safety.</p></aside>
+    </section>
+
+    <section id="listings" class="section">
+      <div class="section-heading"><div><span class="eyebrow">LIVE BOARD</span><h2>Surplus food listings</h2></div><input id="searchInput" class="search" placeholder="Search food or category…" aria-label="Search listings"></div>
+      <div id="listingGrid" class="listing-grid"></div>
+      <p id="emptyState" class="empty">No listings yet. Add the first surplus food entry above.</p>
+    </section>
+
+    <section id="tips" class="section tips-section">
+      <span class="eyebrow">PREVENTION FIRST</span><h2>How our canteen can waste less</h2>
+      <div class="tips-grid">
+        <article><b>01</b><h3>Estimate demand</h3><p>Use previous-day sales and attendance trends to plan meal quantities.</p></article>
+        <article><b>02</b><h3>Offer suitable portions</h3><p>Allow students to choose portion sizes where practical.</p></article>
+        <article><b>03</b><h3>Track leftovers</h3><p>Record what remains each day to identify frequently wasted items.</p></article>
+        <article><b>04</b><h3>Redistribute safely</h3><p>Follow approved food-safety procedures and campus arrangements for safe surplus.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><strong>FoodLoop</strong><span>Student EVS project prototype · College canteen food waste management</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
